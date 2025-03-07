@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ personaje?.nombre || 'Detalle del Personaje' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  
+  <ng-container *ngIf="personaje; else loading">
+    <div class="personaje-detalle">
+      <img
+        *ngIf="personaje?.imagen"
+        [src]="'http://localhost:3000/uploads/' + personaje.imagen"
+        [alt]="'Imagen de ' + personaje.nombre"
+        class="personaje-imagen"
+      />
+      <h1 class="personaje-titulo">{{ personaje.nombre }}</h1>
+      <p class="personaje-descripcion">{{ personaje.descripcion }}</p>
+    </div>
+  </ng-container>
+
+  
+  <ng-template #loading>
+    <div class="loading-contenedor">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando personaje...</p>
+    </div>
+  </ng-template>
+
+  
+  <div class="comentarios-form">
+    <ion-item>
+      <ion-label position="floating">Agregar comentario</ion-label>
+      <ion-input
+        [(ngModel)]="nuevoComentario"
+        placeholder="Escribe tu comentario"
+        clear-input
+      ></ion-input>
+    </ion-item>
+    <ion-button
+      expand="block"
+      color="primary"
+      (click)="addComment()"
+      [disabled]="!nuevoComentario.trim()"
+    >
+      Enviar comentario
+    </ion-button>
+  </div>
+
+  
+  <ion-list *ngIf="comentarios && comentarios.length > 0; else noComments" class="comentarios-lista">
+    <ion-item *ngFor="let comentario of comentarios">
+      <ion-label>
+        <h3 class="comentario-usuario">{{ comentario.usuario || 'Usuario desconocido' }}</h3>
+        <p class="comentario-texto">{{ comentario.comentario }}</p>
+        <ion-note class="comentario-fecha">{{ comentario.fecha | date: 'short' }}</ion-note>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  
+  <ng-template #noComments>
+    <p class="no-comentarios">Aún no hay comentarios.</p>
+  </ng-template>
+
+</ion-content>

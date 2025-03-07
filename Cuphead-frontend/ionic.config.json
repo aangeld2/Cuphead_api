@@ -1,0 +1,7 @@
+{
+  "name": "Cuphead-frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

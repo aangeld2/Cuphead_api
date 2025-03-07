@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestión de Comentarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Comentarios</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Administra los comentarios creados por los usuarios.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-item *ngFor="let comentario of comentarios">
+      <ion-label>
+        <h2>{{ comentario.usuario }}</h2>
+        <p>{{ comentario.comentario }}</p>
+        <p><strong>Fecha:</strong> {{ comentario.fecha | date:'medium' }}</p>
+      </ion-label>
+      <ion-button slot="end" color="danger" (click)="deleteComment(comentario.idcomentario)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

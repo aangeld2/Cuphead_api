@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Panel de Administrador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Bienvenido, Administrador</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Accede a las herramientas administrativas y gestiona los datos.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-item routerLink="/characters" detail>
+      <ion-icon slot="start" name="people-circle-outline"></ion-icon>
+      <ion-label>Gestión de Personajes</ion-label>
+    </ion-item>
+
+    <ion-item routerLink="/users" detail>
+      <ion-icon slot="start" name="people-circle-outline"></ion-icon>
+      <ion-label>Gestión de usuarios</ion-label>
+    </ion-item>
+
+    <ion-item routerLink="/comments" detail>
+      <ion-icon slot="start" name="chatbubbles-outline"></ion-icon>
+      <ion-label>Gestión de Comentarios</ion-label>
+    </ion-item>
+
+  </ion-list>
+
+  <ion-button expand="full" color="danger" (click)="logout()">Cerrar Sesión</ion-button>
+</ion-content>

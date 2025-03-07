@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestión de Personajes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingCharacter ? 'Editar Personaje' : 'Crear Personaje' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input [(ngModel)]="nombre"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Descripción</ion-label>
+        <ion-textarea [(ngModel)]="descripcion"></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-label>Imagen</ion-label>
+        <input type="file" (change)="onFileChange($event)" />
+      </ion-item>
+      <ion-button expand="full" (click)="saveCharacter()">
+        {{ editingCharacter ? 'Actualizar' : 'Crear' }}
+      </ion-button>
+      <ion-button expand="full" fill="outline" color="medium" *ngIf="editingCharacter" (click)="resetForm()">
+        Cancelar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-list>
+    <ion-item *ngFor="let personaje of personajes">
+      <ion-avatar slot="start">
+        <img [src]="'http://localhost:3000/uploads/'+ personaje.imagen" alt="Imagen del personaje" />
+
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ personaje.nombre }}</h2>
+        <p>{{ personaje.descripcion }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="startEdit(personaje)">Editar</ion-button>
+        <ion-button color="danger" (click)="deleteCharacter(personaje.idpersonaje)">Eliminar</ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+</ion-content>
