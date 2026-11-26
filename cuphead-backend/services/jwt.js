@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const moment = require("moment");
 
-var secret = "utzac_ti"; 
+var secret = process.env.JWT_SECRET; 
 
 exports.createToken = function (user) {
     const payload = {

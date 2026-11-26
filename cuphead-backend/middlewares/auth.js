@@ -1,6 +1,6 @@
 var jwt = require("jsonwebtoken");
 var moment = require('moment');
-var secret = 'utzac_ti';  
+var secret = process.env.JWT_SECRET;  
 const personajeController = require('../controllers/personajes');
 
 
